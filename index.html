@@ -4,45 +4,123 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Game Hub</title>
 <style>
-body{font-family:sans-serif;background:#141432;color:#fff;margin:0;padding:16px}
-h1{text-align:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{border:0;border-radius:18px;padding:26px 8px;font-size:19px;color:#fff}
+body{font-family:sans-serif;background:#141432;color:#fff;margin:0;padding:16px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:0;border-radius:18px;padding:24px 8px;font-size:19px;color:#fff}
 small{display:block;margin-top:6px;font-size:13px}
-#game{display:none;position:relative;height:70vh;background:#87ceeb;border-radius:18px;overflow:hidden}
-.b{position:absolute;font-size:52px;background:none;border:0}
+#game{display:none;position:relative;height:62vh;background:#87ceeb;border-radius:18px;overflow:hidden;color:#000}
+.b{position:absolute;font-size:50px;background:none;border:0}
+.opt{font-size:22px;padding:14px 22px;margin:8px;border-radius:14px;border:0;background:#fff}
+.move{font-size:28px;padding:10px 30px;margin:6px;border-radius:14px;border:0}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:20px}
+.mem button{font-size:36px;padding:22px 0;border-radius:14px;border:0;background:#fff}
 </style></head><body>
 <h1>🎮 Game Hub</h1>
-<div id="home"><p style="text-align:center">اپنی پسند کی گیم چنیں</p>
-<div class="grid">
-<button class="card" style="background:#e91e63" onclick="start()">🎈 غبارے<small>Bubble Pop</small></button>
-<button class="card" style="background:#ff9800">🍎 پھل پکڑو<small>Fruit Catch</small></button>
-<button class="card" style="background:#4caf50">🐍 سانپ<small>Snake</small></button>
-<button class="card" style="background:#2196f3">🏎️ ریسنگ<small>Car Racing</small></button>
-<button class="card" style="background:#9c27b0">🃏 کارڈ یاد کرو<small>Memory</small></button>
-<button class="card" style="background:#009688">🧩 پزل<small>Puzzle</small></button>
-<button class="card" style="background:#f44336">🔢 نمبر جوڑو<small>Math</small></button>
-<button class="card" style="background:#3f51b5">🔤 لفظ ڈھونڈو<small>Word</small></button>
-<button class="card" style="background:#795548">🎨 رنگ ملاؤ<small>Colors</small></button>
-<button class="card" style="background:#607d8b">🧠 دماغی سوال<small>Brain Quiz</small></button>
+<div id="home"><p>اپنی پسند کی گیم چنیں</p><div class="grid">
+<button class="card" style="background:#e91e63" onclick="bubble()">🎈 غبارے<small>Bubble Pop</small></button>
+<button class="card" style="background:#ff9800" onclick="fruit()">🍎 پھل پکڑو<small>Fruit Catch</small></button>
+<button class="card" style="background:#4caf50" onclick="snake()">🐍 سانپ<small>Snake</small></button>
+<button class="card" style="background:#2196f3" onclick="race()">🏎️ ریسنگ<small>Car Racing</small></button>
+<button class="card" style="background:#9c27b0" onclick="memory()">🃏 کارڈ یاد کرو<small>Memory</small></button>
+<button class="card" style="background:#009688" onclick="puzzle()">🧩 پزل<small>Puzzle</small></button>
+<button class="card" style="background:#f44336" onclick="mathGame()">🔢 نمبر جوڑو<small>Math</small></button>
+<button class="card" style="background:#3f51b5" onclick="wordGame()">🔤 لفظ ڈھونڈو<small>Word</small></button>
+<button class="card" style="background:#795548" onclick="colorGame()">🎨 رنگ ملاؤ<small>Colors</small></button>
+<button class="card" style="background:#607d8b" onclick="quiz()">🧠 دماغی سوال<small>Brain Quiz</small></button>
 </div></div>
-<p id="score" style="text-align:center;font-size:20px"></p>
+<p id="score" style="font-size:20px"></p>
 <div id="game"></div>
+<div id="controls"></div>
 <script>
-let s=0,t=30,timer,spawn;
-function start(){
+let s=0,t=30,timers=[],bx=40,dir=[1,0];
+let g=document.getElementById('game'),c=document.getElementById('controls');
+function every(f,ms){timers.push(setInterval(f,ms))}
+function show(){document.getElementById('score').textContent='نمبر: '+s+' | وقت: '+t}
+function begin(bg,useTimer=true){
 document.getElementById('home').style.display='none';
-let g=document.getElementById('game');g.style.display='block';g.innerHTML='';
+g.style.display='block';g.style.background=bg;g.innerHTML='';c.innerHTML='';
 s=0;t=30;show();
-spawn=setInterval(()=>{
-let b=document.createElement('button');b.className='b';b.textContent='🎈';
+if(useTimer)every(()=>{t--;show();if(t<=0)end()},1000);
+}
+function end(){timers.forEach(clearInterval);
+alert('کھیل ختم! آپ کے نمبر: '+s);location.reload()}
+function bubble(){begin('#87ceeb');
+every(()=>{let b=document.createElement('button');b.className='b';b.textContent='🎈';
 b.style.left=Math.random()*80+'%';b.style.top=Math.random()*80+'%';
 b.onclick=()=>{s++;b.remove();show()};g.appendChild(b);
-setTimeout(()=>b.remove(),1500);
-},700);
-timer=setInterval(()=>{t--;show();
-if(t<=0){clearInterval(timer);clearInterval(spawn);
-alert('کھیل ختم! آپ کے نمبر: '+s);location.reload()}
-},1000);
-}
-function show(){document.getElementById('score').textContent='نمبر: '+s+' | وقت: '+t}
+setTimeout(()=>b.remove(),1500)},700)}
+function moveBasket(d){bx=Math.max(0,Math.min(85,bx+d));
+document.getElementById('player').style.left=bx+'%'}
+function controls(){c.innerHTML='<button class="move" onclick="moveBasket(-12)">◀</button><button class="move" onclick="moveBasket(12)">▶</button>'}
+function fruit(){begin('#c8f7c5');bx=40;controls();
+g.innerHTML='<div id="player" style="position:absolute;bottom:5px;font-size:55px;left:40%">🧺</div>';
+every(()=>{let a=document.createElement('div');a.className='b';a.textContent='🍎';
+let x=Math.random()*85,y=0;a.style.left=x+'%';g.appendChild(a);
+let f=setInterval(()=>{y+=4;a.style.top=y+'%';
+if(y>82){clearInterval(f);a.remove();if(Math.abs(x-bx)<16){s++;show()}}},80);
+timers.push(f)},900)}
+function race(){begin('#555');bx=40;controls();
+g.innerHTML='<div id="player" style="position:absolute;bottom:5px;font-size:55px;left:40%">🏎️</div>';
+every(()=>{let a=document.createElement('div');a.className='b';a.textContent='🚗';
+let x=Math.random()*85,y=0;a.style.left=x+'%';g.appendChild(a);
+let f=setInterval(()=>{y+=5;a.style.top=y+'%';
+if(y>82){clearInterval(f);a.remove();
+if(Math.abs(x-bx)<14){alert('ٹکر ہو گئی! نمبر: '+s);location.reload()}
+else{s++;show()}}},80);timers.push(f)},1000)}
+function snake(){begin('#dff5d2',false);
+g.innerHTML='<canvas id="cv" width="300" height="300" style="background:#fff;margin-top:20px"></canvas>';
+c.innerHTML='<button class="move" onclick="dir=[0,-1]">▲</button><br><button class="move" onclick="dir=[-1,0]">◀</button><button class="move" onclick="dir=[1,0]">▶</button><br><button class="move" onclick="dir=[0,1]">▼</button>';
+let x=document.getElementById('cv').getContext('2d');
+let sn=[[7,7]],food=[10,10];dir=[1,0];
+every(()=>{let h=[sn[0][0]+dir[0],sn[0][1]+dir[1]];
+if(h[0]<0||h[1]<0||h[0]>14||h[1]>14){alert('کھیل ختم! نمبر: '+s);location.reload();return}
+sn.unshift(h);
+if(h[0]==food[0]&&h[1]==food[1]){s++;show();food=[Math.floor(Math.random()*15),Math.floor(Math.random()*15)]}
+else sn.pop();
+x.clearRect(0,0,300,300);x.fillStyle='red';x.fillRect(food[0]*20,food[1]*20,18,18);
+x.fillStyle='green';sn.forEach(p=>x.fillRect(p[0]*20,p[1]*20,18,18))},250)}
+function memory(){begin('#f3e5f5',false);
+let cards=['🍎','🍌','🍇','🍓','🍎','🍌','🍇','🍓'].sort(()=>Math.random()-.5);
+let open=[],done=0;g.innerHTML='<div class="mem"></div>';
+let box=g.firstChild;
+cards.forEach(v=>{let b=document.createElement('button');b.textContent='❓';
+b.onclick=()=>{if(b.textContent!='❓'||open.length==2)return;
+b.textContent=v;open.push(b);
+if(open.length==2)setTimeout(()=>{
+if(open[0].textContent==open[1].textContent){s++;done+=2;show();
+if(done==8){alert('جیت گئے! نمبر: '+s);location.reload()}}
+else{open[0].textContent='❓';open[1].textContent='❓'}
+open=[]},600)};box.appendChild(b)})}
+function puzzle(){begin('#e0f2f1',false);let need=1;
+let nums=[1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-.5);
+g.innerHTML='<h2>1 سے 9 تک ترتیب سے دبائیں</h2><div class="mem" style="grid-template-columns:repeat(3,1fr)"></div>';
+let box=g.children[1];
+nums.forEach(n=>{let b=document.createElement('button');b.textContent=n;
+b.onclick=()=>{if(n==need){b.style.background='#8f8';need++;s++;show();
+if(need>9){alert('پزل حل ہو گیا!');location.reload()}}
+else alert('پہلے '+need+' دبائیں')};box.appendChild(b)})}
+function ask(q,opts,ans,next){
+g.innerHTML='<h2 style="padding:25px">'+q+'</h2>';
+opts.forEach(o=>{let b=document.createElement('button');b.className='opt';b.textContent=o;
+b.onclick=()=>{if(o==ans)s++;show();next()};g.appendChild(b)})}
+function mathGame(){begin('#fff3e0');
+(function next(){let a=2+Math.floor(Math.random()*9),b=2+Math.floor(Math.random()*9);
+ask(a+' + '+b+' = ?',[a+b,a+b+1,a+b-1].sort(()=>Math.random()-.5),a+b,next)})()}
+function wordGame(){begin('#e8eaf6');
+let w=[['ELPPA','APPLE'],['TAC','CAT'],['GOD','DOG'],['KOOB','BOOK']],i=0;
+(function next(){if(i>=w.length)return end();
+ask('صحیح لفظ کون سا ہے؟ '+w[i][0],[w[i][1],'XYZ','ABC'].sort(()=>Math.random()-.5),w[i][1],()=>{i++;next()})})()}
+function colorGame(){begin('#fff');
+let cols=[['لال','red'],['نیلا','blue'],['ہرا','green'],['پیلا','yellow']];
+(function next(){let pick=cols[Math.floor(Math.random()*4)];
+g.innerHTML='<h2>'+pick[0]+' رنگ دبائیں</h2>';
+cols.forEach(x=>{let b=document.createElement('button');b.className='opt';
+b.style.background=x[1];b.textContent='رنگ';
+b.onclick=()=>{if(x[1]==pick[1])s++;show();next()};g.appendChild(b)})})()}
+function quiz(){begin('#eceff1');
+let q=[['پاکستان کا دارالحکومت؟','اسلام آباد',['لاہور','کراچی','اسلام آباد']],
+['2 کے بعد کون سا نمبر؟','3',['3','5','9']],
+['سورج کس طرف سے نکلتا ہے؟','مشرق',['مغرب','مشرق','شمال']]],i=0;
+(function next(){if(i>=q.length)return end();
+ask(q[i][0],q[i][2],q[i][1],()=>{i++;next()})})()}
 </script></body></html>
