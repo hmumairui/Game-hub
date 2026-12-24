@@ -1,58 +1,65 @@
 <!DOCTYPE html>
-<html lang="ur"><head>
+<html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Game Hub</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:sans-serif;margin:0;padding:14px;text-align:center;color:#fff;
-background:linear-gradient(160deg,#2b1055,#7597de 55%,#ff6ec7);min-height:100vh}
-h1{font-size:42px;margin:8px;text-shadow:3px 3px #0008}
-.sub{background:#0006;border-radius:20px;padding:8px;margin:10px 0}
+body{font-family:sans-serif;margin:0;background:#0d1230;color:#fff;padding:14px 14px 86px}
+.top{display:flex;justify-content:space-between;align-items:center}
+h1{color:#ffd91a;margin:4px 0;font-size:34px}
+.coin{background:#1d275e;padding:8px 14px;border-radius:20px}
+.search{background:#1d275e;border-radius:24px;padding:13px;color:#aab;margin:12px 0}
+.chips{display:flex;gap:8px;margin-bottom:14px}
+.chip{background:#1d275e;padding:9px 16px;border-radius:20px}
+.chip.on{background:#ffd91a;color:#000;font-weight:bold}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{border:3px solid #fff8;border-radius:24px;padding:18px 6px;color:#fff;
-font-size:20px;font-weight:bold;box-shadow:0 8px 0 #0006;animation:pop .5s}
-.card:active{transform:scale(.95)}
-.ico{display:block;font-size:64px;filter:drop-shadow(3px 4px 2px #0007)}
-small{display:block;font-size:13px;margin-top:5px}
-@keyframes pop{from{transform:scale(.7);opacity:0}}
-#game{display:none;position:relative;height:62vh;border:4px solid #fff;
-border-radius:24px;overflow:hidden;color:#000;box-shadow:0 10px 25px #0008}
-.b{position:absolute;font-size:56px;background:none;border:0;animation:pop .3s}
-.opt{font-size:22px;padding:14px 22px;margin:8px;border-radius:16px;border:0;background:#fff;box-shadow:0 5px 0 #0005}
-.move{font-size:30px;padding:12px 34px;margin:7px;border-radius:16px;border:0;background:#ffeb3b}
+.card{border:0;border-radius:22px;overflow:hidden;padding:0;color:#fff;text-align:left;box-shadow:0 8px 18px #0008}
+.art{height:118px;display:flex;align-items:center;justify-content:center;font-size:66px}
+.name{background:#18205a;padding:11px;font-size:18px;font-weight:bold}
+.name small{display:block;color:#ffd91a;font-size:13px;margin-top:3px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#141b4d;display:flex;justify-content:space-around;padding:12px;font-size:13px}
+.nav b{color:#ffd91a}
+#game{display:none;position:relative;height:64vh;border-radius:24px;overflow:hidden;color:#000;border:3px solid #ffffff55}
+.b{position:absolute;font-size:56px;background:none;border:0}
+.opt{font-size:22px;padding:14px 22px;margin:8px;border-radius:16px;border:0;background:#fff}
+.move{font-size:30px;padding:12px 34px;margin:7px;border-radius:16px;border:0;background:#ffd91a}
 .mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px}
-.mem button{font-size:38px;padding:22px 0;border-radius:16px;border:0;background:#fff;box-shadow:0 5px 0 #0004}
+.mem button{font-size:38px;padding:22px 0;border-radius:16px;border:0;background:#fff}
+#score{font-size:20px;font-weight:bold;text-align:center;color:#ffd91a}
 </style></head><body>
-<h1>🎮 GAME HUB</h1>
-<div class="sub">⭐ 10 مزے دار گیمیں ⭐ &nbsp; 🪙 سکے جیتیں</div>
-<div id="home"><div class="grid">
-<button class="card" style="background:linear-gradient(#ff5f9e,#c2185b)" onclick="bubble()"><span class="ico">🎈</span>غبارے<small>Bubble Pop</small></button>
-<button class="card" style="background:linear-gradient(#ffb74d,#e65100)" onclick="fruit()"><span class="ico">🍎🧺</span>پھل پکڑو<small>Fruit Catch</small></button>
-<button class="card" style="background:linear-gradient(#81c784,#2e7d32)" onclick="snake()"><span class="ico">🐍🍎</span>سانپ<small>Snake</small></button>
-<button class="card" style="background:linear-gradient(#64b5f6,#1565c0)" onclick="race()"><span class="ico">🏎️💨</span>ریسنگ<small>Car Racing</small></button>
-<button class="card" style="background:linear-gradient(#ba68c8,#6a1b9a)" onclick="memory()"><span class="ico">🃏✨</span>کارڈ یاد کرو<small>Memory</small></button>
-<button class="card" style="background:linear-gradient(#4db6ac,#00695c)" onclick="puzzle()"><span class="ico">🧩</span>پزل<small>Puzzle</small></button>
-<button class="card" style="background:linear-gradient(#e57373,#b71c1c)" onclick="mathGame()"><span class="ico">🔢➕</span>نمبر جوڑو<small>Math</small></button>
-<button class="card" style="background:linear-gradient(#7986cb,#283593)" onclick="wordGame()"><span class="ico">🔤📚</span>لفظ ڈھونڈو<small>Word</small></button>
-<button class="card" style="background:linear-gradient(#ff8a65,#6d4c41)" onclick="colorGame()"><span class="ico">🎨🌈</span>رنگ ملاؤ<small>Colors</small></button>
-<button class="card" style="background:linear-gradient(#90a4ae,#37474f)" onclick="quiz()"><span class="ico">🧠💡</span>دماغی سوال<small>Brain Quiz</small></button>
+<div class="top"><h1>Game Hub</h1><div class="coin">🪙 1,250</div></div>
+<div id="home">
+<div class="search">🔍 Search games...</div>
+<div class="chips"><span class="chip on">All</span><span class="chip">Kids</span><span class="chip">Racing</span><span class="chip">Brain</span></div>
+<div class="grid">
+<button class="card" onclick="bubble()"><div class="art" style="background:linear-gradient(#4fc3f7,#b3e5fc)">🎈🫧</div><div class="name">Bubble Pop<small>⭐ 4.8 &nbsp; ▶ Play</small></div></button>
+<button class="card" onclick="fruit()"><div class="art" style="background:linear-gradient(#81c784,#fff9c4)">🍎🧺</div><div class="name">Fruit Catch<small>⭐ 4.7 &nbsp; ▶ Play</small></div></button>
+<button class="card" onclick="snake()"><div class="art" style="background:linear-gradient(#33691e,#aed581)">🐍🍎</div><div class="name">Snake<small>⭐ 4.9 &nbsp; ▶ Play</small></div></button>
+<button class="card" onclick="race()"><div class="art" style="background:linear-gradient(#263238,#78909c)">🏎️💨</div><div class="name">Car Racing<small>⭐ 4.8 &nbsp; ▶ Play</small></div></button>
+<button class="card" onclick="memory()"><div class="art" style="background:linear-gradient(#6a1b9a,#ce93d8)">🃏✨</div><div class="name">Memory Cards<small>⭐ 4.6 &nbsp; ▶ Play</small></div></button>
+<button class="card" onclick="puzzle()"><div class="art" style="background:linear-gradient(#00695c,#80cbc4)">🧩</div><div class="name">Puzzle<small>⭐ 4.7 &nbsp; ▶ Play</small></div></button>
+<button class="card" onclick="mathGame()"><div class="art" style="background:linear-gradient(#b71c1c,#ffab91)">🔢➕</div><div class="name">Math Game<small>⭐ 4.5 &nbsp; ▶ Play</small></div></button>
+<button class="card" onclick="wordGame()"><div class="art" style="background:linear-gradient(#283593,#9fa8da)">🔤📚</div><div class="name">Word Game<small>⭐ 4.6 &nbsp; ▶ Play</small></div></button>
+<button class="card" onclick="colorGame()"><div class="art" style="background:linear-gradient(90deg,#ef5350,#ffee58,#66bb6a,#42a5f5)">🎨🌈</div><div class="name">Colors<small>⭐ 4.8 &nbsp; ▶ Play</small></div></button>
+<button class="card" onclick="quiz()"><div class="art" style="background:linear-gradient(#37474f,#b0bec5)">🧠💡</div><div class="name">Brain Quiz<small>⭐ 4.9 &nbsp; ▶ Play</small></div></button>
 </div></div>
-<p id="score" style="font-size:21px;font-weight:bold"></p>
-<div id="game"></div><div id="controls"></div>
+<p id="score"></p>
+<div id="game"></div><div id="controls" style="text-align:center"></div>
+<div class="nav"><span><b>🏠<br>Home</b></span><span>🎮<br>Games</span><span>🎁<br>Rewards</span><span>👤<br>Profile</span></div>
 <script>
 let s=0,t=30,timers=[],bx=40,dir=[1,0];
 let g=document.getElementById('game'),c=document.getElementById('controls');
 function every(f,ms){timers.push(setInterval(f,ms))}
-function show(){document.getElementById('score').textContent='⭐ نمبر: '+s+' | ⏰ وقت: '+t}
+function show(){document.getElementById('score').textContent='⭐ Score: '+s+' | ⏰ '+t}
 function begin(bg,useTimer=true){
 document.getElementById('home').style.display='none';
 g.style.display='block';g.style.background=bg;g.innerHTML='';c.innerHTML='';
 s=0;t=30;show();
 if(useTimer)every(()=>{t--;show();if(t<=0)end()},1000)}
 function end(){timers.forEach(clearInterval);
-alert('🎉 کھیل ختم! آپ کے نمبر: '+s);location.reload()}
-function bubble(){begin('linear-gradient(#81d4fa,#e1f5fe)');
+alert('🎉 Game Over! Score: '+s);location.reload()}
+function bubble(){begin('linear-gradient(#29b6f6,#e1f5fe)');
 every(()=>{let b=document.createElement('button');b.className='b';
 b.textContent=['🎈','🫧','⭐','❤️'][Math.floor(Math.random()*4)];
 b.style.left=Math.random()*80+'%';b.style.top=Math.random()*80+'%';
@@ -61,36 +68,36 @@ g.appendChild(b);setTimeout(()=>b.remove(),1500)},650)}
 function moveBasket(d){bx=Math.max(0,Math.min(85,bx+d));
 document.getElementById('player').style.left=bx+'%'}
 function controls(){c.innerHTML='<button class="move" onclick="moveBasket(-12)">◀</button><button class="move" onclick="moveBasket(12)">▶</button>'}
-function fruit(){begin('linear-gradient(#a5d6a7,#fff9c4)');bx=40;controls();
-g.innerHTML='<div style="font-size:34px">🌳 🌳 🌳</div><div id="player" style="position:absolute;bottom:5px;font-size:60px;left:40%">🧺</div>';
+function fruit(){begin('linear-gradient(#66bb6a,#fff9c4)');bx=40;controls();
+g.innerHTML='<div style="font-size:38px;text-align:center">🌳 🌳 🌳 🌳</div><div id="player" style="position:absolute;bottom:5px;font-size:62px;left:40%">🧺</div>';
 every(()=>{let a=document.createElement('div');a.className='b';
 a.textContent=['🍎','🍌','🍇','🍓','🍊'][Math.floor(Math.random()*5)];
 let x=Math.random()*85,y=0;a.style.left=x+'%';g.appendChild(a);
 let f=setInterval(()=>{y+=4;a.style.top=y+'%';
 if(y>82){clearInterval(f);a.remove();if(Math.abs(x-bx)<16){s++;show()}}},80);
 timers.push(f)},850)}
-function race(){begin('repeating-linear-gradient(#555 0 40px,#666 40px 80px)');bx=40;controls();
-g.innerHTML='<div id="player" style="position:absolute;bottom:5px;font-size:60px;left:40%">🏎️</div>';
+function race(){begin('repeating-linear-gradient(#37474f 0 46px,#455a64 46px 92px)');bx=40;controls();
+g.innerHTML='<div id="player" style="position:absolute;bottom:5px;font-size:62px;left:40%">🏎️</div>';
 every(()=>{let a=document.createElement('div');a.className='b';
 a.textContent=['🚗','🚙','🛻'][Math.floor(Math.random()*3)];
 let x=Math.random()*85,y=0;a.style.left=x+'%';g.appendChild(a);
 let f=setInterval(()=>{y+=5;a.style.top=y+'%';
 if(y>82){clearInterval(f);a.remove();
-if(Math.abs(x-bx)<14){alert('💥 ٹکر ہو گئی! نمبر: '+s);location.reload()}
+if(Math.abs(x-bx)<14){alert('💥 Crash! Score: '+s);location.reload()}
 else{s++;show()}}},75);timers.push(f)},950)}
-function snake(){begin('#dff5d2',false);
-g.innerHTML='<canvas id="cv" width="300" height="300" style="background:#fff;margin-top:18px;border-radius:14px"></canvas>';
+function snake(){begin('#1b5e20',false);
+g.innerHTML='<canvas id="cv" width="300" height="300" style="background:#c8e6c9;display:block;margin:18px auto;border-radius:14px"></canvas>';
 c.innerHTML='<button class="move" onclick="dir=[0,-1]">▲</button><br><button class="move" onclick="dir=[-1,0]">◀</button><button class="move" onclick="dir=[1,0]">▶</button><br><button class="move" onclick="dir=[0,1]">▼</button>';
 let x=document.getElementById('cv').getContext('2d');
 let sn=[[7,7]],food=[10,10];dir=[1,0];
 every(()=>{let h=[sn[0][0]+dir[0],sn[0][1]+dir[1]];
-if(h[0]<0||h[1]<0||h[0]>14||h[1]>14){alert('کھیل ختم! نمبر: '+s);location.reload();return}
+if(h[0]<0||h[1]<0||h[0]>14||h[1]>14){alert('Game Over! Score: '+s);location.reload();return}
 sn.unshift(h);
 if(h[0]==food[0]&&h[1]==food[1]){s++;show();food=[Math.floor(Math.random()*15),Math.floor(Math.random()*15)]}
 else sn.pop();
 x.clearRect(0,0,300,300);x.font='18px serif';x.fillText('🍎',food[0]*20,food[1]*20+16);
-x.fillStyle='green';sn.forEach(p=>{x.beginPath();x.arc(p[0]*20+10,p[1]*20+10,9,0,7);x.fill()})},240)}
-function memory(){begin('linear-gradient(#f3e5f5,#fff)',false);
+x.fillStyle='#2e7d32';sn.forEach(p=>{x.beginPath();x.arc(p[0]*20+10,p[1]*20+10,9,0,7);x.fill()})},240)}
+function memory(){begin('linear-gradient(#6a1b9a,#f3e5f5)',false);
 let cards=['🍎','🍌','🍇','🍓','🍎','🍌','🍇','🍓'].sort(()=>Math.random()-.5);
 let open=[],done=0;g.innerHTML='<div class="mem"></div>';let box=g.firstChild;
 cards.forEach(v=>{let b=document.createElement('button');b.textContent='❓';
@@ -98,39 +105,39 @@ b.onclick=()=>{if(b.textContent!='❓'||open.length==2)return;
 b.textContent=v;open.push(b);
 if(open.length==2)setTimeout(()=>{
 if(open[0].textContent==open[1].textContent){s++;done+=2;show();
-if(done==8){alert('🎉 جیت گئے!');location.reload()}}
+if(done==8){alert('🎉 You Win!');location.reload()}}
 else{open[0].textContent='❓';open[1].textContent='❓'}
 open=[]},600)};box.appendChild(b)})}
 function puzzle(){begin('#e0f2f1',false);let need=1;
 let nums=[1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-.5);
-g.innerHTML='<h2>1 سے 9 تک ترتیب سے دبائیں</h2><div class="mem" style="grid-template-columns:repeat(3,1fr)"></div>';
+g.innerHTML='<h2 style="text-align:center">Tap 1 to 9 in order</h2><div class="mem" style="grid-template-columns:repeat(3,1fr)"></div>';
 let box=g.children[1];
 nums.forEach(n=>{let b=document.createElement('button');b.textContent=n;
 b.onclick=()=>{if(n==need){b.style.background='#8f8';need++;s++;show();
-if(need>9){alert('🎉 پزل حل ہو گیا!');location.reload()}}
-else alert('پہلے '+need+' دبائیں')};box.appendChild(b)})}
+if(need>9){alert('🎉 Puzzle Solved!');location.reload()}}
+else alert('First tap '+need)};box.appendChild(b)})}
 function ask(q,opts,ans,next){
-g.innerHTML='<h2 style="padding:25px">'+q+'</h2>';
+g.innerHTML='<h2 style="padding:25px;text-align:center">'+q+'</h2><div style="text-align:center"></div>';
 opts.forEach(o=>{let b=document.createElement('button');b.className='opt';b.textContent=o;
-b.onclick=()=>{if(o==ans)s++;show();next()};g.appendChild(b)})}
+b.onclick=()=>{if(o==ans)s++;show();next()};g.children[1].appendChild(b)})}
 function mathGame(){begin('linear-gradient(#fff3e0,#ffe0b2)');
 (function next(){let a=2+Math.floor(Math.random()*9),b=2+Math.floor(Math.random()*9);
 ask('🔢 '+a+' + '+b+' = ?',[a+b,a+b+1,a+b-1].sort(()=>Math.random()-.5),a+b,next)})()}
 function wordGame(){begin('linear-gradient(#e8eaf6,#fff)');
 let w=[['ELPPA','APPLE'],['TAC','CAT'],['GOD','DOG'],['KOOB','BOOK']],i=0;
 (function next(){if(i>=w.length)return end();
-ask('صحیح لفظ کون سا ہے؟ '+w[i][0],[w[i][1],'XYZ','ABC'].sort(()=>Math.random()-.5),w[i][1],()=>{i++;next()})})()}
+ask('Correct word? '+w[i][0],[w[i][1],'XYZ','ABC'].sort(()=>Math.random()-.5),w[i][1],()=>{i++;next()})})()}
 function colorGame(){begin('#fff');
-let cols=[['لال','red'],['نیلا','blue'],['ہرا','green'],['پیلا','yellow']];
+let cols=[['RED','red'],['BLUE','blue'],['GREEN','green'],['YELLOW','yellow']];
 (function next(){let pick=cols[Math.floor(Math.random()*4)];
-g.innerHTML='<h2>🎨 '+pick[0]+' رنگ دبائیں</h2>';
+g.innerHTML='<h2 style="text-align:center">🎨 Tap '+pick[0]+'</h2><div style="text-align:center"></div>';
 cols.forEach(x=>{let b=document.createElement('button');b.className='opt';
-b.style.background=x[1];b.textContent='رنگ';
-b.onclick=()=>{if(x[1]==pick[1])s++;show();next()};g.appendChild(b)})})()}
+b.style.background=x[1];b.textContent='Color';
+b.onclick=()=>{if(x[1]==pick[1])s++;show();next()};g.children[1].appendChild(b)})})()}
 function quiz(){begin('linear-gradient(#eceff1,#fff)');
-let q=[['پاکستان کا دارالحکومت؟','اسلام آباد',['لاہور','کراچی','اسلام آباد']],
-['2 کے بعد کون سا نمبر؟','3',['3','5','9']],
-['سورج کس طرف سے نکلتا ہے؟','مشرق',['مغرب','مشرق','شمال']]],i=0;
+let q=[['Capital of Pakistan?','Islamabad',['Lahore','Karachi','Islamabad']],
+['Number after 2?','3',['3','5','9']],
+['Sun rises from?','East',['West','East','North']]],i=0;
 (function next(){if(i>=q.length)return end();
 ask('🧠 '+q[i][0],q[i][2],q[i][1],()=>{i++;next()})})()}
 </script></body></html>
