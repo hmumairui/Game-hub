@@ -5,60 +5,178 @@
 <title>Game Hub</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:sans-serif;margin:0;background:#0d1230;color:#fff;padding:14px 14px 86px}
+body{font-family:sans-serif;margin:0;background:radial-gradient(circle at top,#26348a,#0d1230 65%);color:#fff;padding:16px 14px 96px;min-height:100vh}
+h1{color:#ffd91a;font-size:38px;margin:6px 0;text-shadow:0 4px #0006}
+h2{margin:8px 0}
 .top{display:flex;justify-content:space-between;align-items:center}
-h1{color:#ffd91a;margin:4px 0;font-size:34px}
-.coin{background:#1d275e;padding:8px 14px;border-radius:20px}
-.search{background:#1d275e;border-radius:24px;padding:13px;color:#aab;margin:12px 0}
-.chips{display:flex;gap:8px;margin-bottom:14px}
-.chip{background:#1d275e;padding:9px 16px;border-radius:20px}
+.coin{background:#1d275e;padding:9px 15px;border-radius:22px;font-weight:bold}
+.box{background:#18205acc;border:1px solid #ffffff33;border-radius:26px;padding:24px 20px;text-align:center;box-shadow:0 12px 30px #0008;margin-top:18px}
+.logo{font-size:82px}
+input{width:100%;padding:15px;margin:8px 0;border:0;border-radius:16px;font-size:16px;background:#fff;color:#111}
+.yellow{width:100%;background:linear-gradient(#ffe95c,#ffb300);border:0;border-radius:18px;padding:15px;font-size:18px;font-weight:bold;margin-top:12px;box-shadow:0 6px #b26a00}
+.white{width:100%;background:#fff;border:0;border-radius:18px;padding:14px;font-size:16px;font-weight:bold;margin-top:10px}
+.link{color:#ffd91a;font-weight:bold;background:none;border:0;font-size:16px}
+.search{width:100%;background:#1d275e;border:1px solid #ffffff33;border-radius:24px;padding:14px;color:#fff;font-size:16px;margin:12px 0}
+.chips{display:flex;gap:8px;margin-bottom:14px;overflow:auto}
+.chip{background:#1d275e;color:#fff;border:0;padding:10px 17px;border-radius:20px}
 .chip.on{background:#ffd91a;color:#000;font-weight:bold}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{border:0;border-radius:22px;overflow:hidden;padding:0;color:#fff;text-align:left;box-shadow:0 8px 18px #0008}
-.art{height:118px;display:flex;align-items:center;justify-content:center;font-size:66px}
-.name{background:#18205a;padding:11px;font-size:18px;font-weight:bold}
+.card{border:0;border-radius:22px;overflow:hidden;padding:0;color:#fff;text-align:left;box-shadow:0 8px 18px #0009}
+.art{height:118px;display:flex;align-items:center;justify-content:center;font-size:58px}
+.name{background:#18205a;padding:11px;font-size:17px;font-weight:bold}
 .name small{display:block;color:#ffd91a;font-size:13px;margin-top:3px}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#141b4d;display:flex;justify-content:space-around;padding:12px;font-size:13px}
-.nav b{color:#ffd91a}
-#game{display:none;position:relative;height:64vh;border-radius:24px;overflow:hidden;color:#000;border:3px solid #ffffff55}
-.b{position:absolute;font-size:56px;background:none;border:0}
-.opt{font-size:22px;padding:14px 22px;margin:8px;border-radius:16px;border:0;background:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#141b4df2;display:flex;justify-content:space-around;padding:10px;z-index:5}
+.nav button{background:none;border:0;color:#fff;font-size:14px}
+.nav button.on{color:#ffd91a;font-weight:bold}
+.page{display:none}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.stat{background:#1d275e;border-radius:18px;padding:16px;font-size:18px}
+.bar{height:18px;border-radius:10px;background:linear-gradient(90deg,#ffd91a,#ff7043);margin:6px 0 14px;text-align:left}
+#game{display:none;position:relative;height:62vh;border-radius:24px;overflow:hidden;color:#000;border:3px solid #ffffff55}
+.b{position:absolute;font-size:54px;background:none;border:0}
+.opt{font-size:21px;padding:14px 20px;margin:8px;border-radius:16px;border:0;background:#fff}
 .move{font-size:30px;padding:12px 34px;margin:7px;border-radius:16px;border:0;background:#ffd91a}
 .mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px}
-.mem button{font-size:38px;padding:22px 0;border-radius:16px;border:0;background:#fff}
+.mem button{font-size:36px;padding:20px 0;border-radius:16px;border:0;background:#fff}
 #score{font-size:20px;font-weight:bold;text-align:center;color:#ffd91a}
+.back{background:#1d275e;color:#fff;border:0;border-radius:16px;padding:11px 18px;font-weight:bold}
 </style></head><body>
-<div class="top"><h1>Game Hub</h1><div class="coin">🪙 1,250</div></div>
-<div id="home">
-<div class="search">🔍 Search games...</div>
-<div class="chips"><span class="chip on">All</span><span class="chip">Kids</span><span class="chip">Racing</span><span class="chip">Brain</span></div>
-<div class="grid">
-<button class="card" onclick="bubble()"><div class="art" style="background:linear-gradient(#4fc3f7,#b3e5fc)">🎈🫧</div><div class="name">Bubble Pop<small>⭐ 4.8 &nbsp; ▶ Play</small></div></button>
-<button class="card" onclick="fruit()"><div class="art" style="background:linear-gradient(#81c784,#fff9c4)">🍎🧺</div><div class="name">Fruit Catch<small>⭐ 4.7 &nbsp; ▶ Play</small></div></button>
-<button class="card" onclick="snake()"><div class="art" style="background:linear-gradient(#33691e,#aed581)">🐍🍎</div><div class="name">Snake<small>⭐ 4.9 &nbsp; ▶ Play</small></div></button>
-<button class="card" onclick="race()"><div class="art" style="background:linear-gradient(#263238,#78909c)">🏎️💨</div><div class="name">Car Racing<small>⭐ 4.8 &nbsp; ▶ Play</small></div></button>
-<button class="card" onclick="memory()"><div class="art" style="background:linear-gradient(#6a1b9a,#ce93d8)">🃏✨</div><div class="name">Memory Cards<small>⭐ 4.6 &nbsp; ▶ Play</small></div></button>
-<button class="card" onclick="puzzle()"><div class="art" style="background:linear-gradient(#00695c,#80cbc4)">🧩</div><div class="name">Puzzle<small>⭐ 4.7 &nbsp; ▶ Play</small></div></button>
-<button class="card" onclick="mathGame()"><div class="art" style="background:linear-gradient(#b71c1c,#ffab91)">🔢➕</div><div class="name">Math Game<small>⭐ 4.5 &nbsp; ▶ Play</small></div></button>
-<button class="card" onclick="wordGame()"><div class="art" style="background:linear-gradient(#283593,#9fa8da)">🔤📚</div><div class="name">Word Game<small>⭐ 4.6 &nbsp; ▶ Play</small></div></button>
-<button class="card" onclick="colorGame()"><div class="art" style="background:linear-gradient(90deg,#ef5350,#ffee58,#66bb6a,#42a5f5)">🎨🌈</div><div class="name">Colors<small>⭐ 4.8 &nbsp; ▶ Play</small></div></button>
-<button class="card" onclick="quiz()"><div class="art" style="background:linear-gradient(#37474f,#b0bec5)">🧠💡</div><div class="name">Brain Quiz<small>⭐ 4.9 &nbsp; ▶ Play</small></div></button>
+
+<div id="authPage">
+<div class="box">
+<div class="logo">🎮</div><h1>Game Hub</h1>
+<h2 id="authTitle">Create Account</h2>
+<input id="name" placeholder="👤 Full Name">
+<input id="email" placeholder="✉️ Email">
+<input id="pass" type="password" placeholder="🔒 Password">
+<button class="yellow" id="authBtn" onclick="auth()">Create Account</button>
+<button class="white" onclick="enter('Umair')">G &nbsp; Continue with Google</button>
+<p id="switchText">Already have an account?
+<button class="link" onclick="switchAuth()">Sign In</button></p>
 </div></div>
-<p id="score"></p>
-<div id="game"></div><div id="controls" style="text-align:center"></div>
-<div class="nav"><span><b>🏠<br>Home</b></span><span>🎮<br>Games</span><span>🎁<br>Rewards</span><span>👤<br>Profile</span></div>
+
+<div id="app" style="display:none">
+<div class="top"><h1>Game Hub</h1><div class="coin">🪙 <span id="coins">1250</span></div></div>
+<p>👋 Hello, <b id="userName">Umair</b> &nbsp; ⭐ Level 5</p>
+
+<div id="homePage">
+<input class="search" id="search" placeholder="🔍 Search games..." oninput="filterGames()">
+<div class="chips">
+<button class="chip on" onclick="setCat('all',this)">All</button>
+<button class="chip" onclick="setCat('kids',this)">Kids</button>
+<button class="chip" onclick="setCat('racing',this)">Racing</button>
+<button class="chip" onclick="setCat('brain',this)">Brain</button></div>
+<div class="grid" id="grid">
+<button class="card" data-cat="kids" data-name="bubble pop" onclick="bubble()"><div class="art" style="background:linear-gradient(#29b6f6,#e1f5fe)">🎈🫧</div><div class="name">Bubble Pop<small>⭐ 4.8 ▶ Play</small></div></button>
+<button class="card" data-cat="kids" data-name="fruit catch" onclick="fruit()"><div class="art" style="background:linear-gradient(#43a047,#fff9c4)">🍎🧺</div><div class="name">Fruit Catch<small>⭐ 4.7 ▶ Play</small></div></button>
+<button class="card" data-cat="kids" data-name="snake" onclick="snake()"><div class="art" style="background:linear-gradient(#33691e,#aed581)">🐍🍎</div><div class="name">Snake<small>⭐ 4.9 ▶ Play</small></div></button>
+<button class="card" data-cat="racing" data-name="car racing" onclick="race()"><div class="art" style="background:linear-gradient(#1a237e,#7b1fa2)">🏎️💨</div><div class="name">Car Racing<small>⭐ 4.8 ▶ Play</small></div></button>
+<button class="card" data-cat="brain" data-name="memory cards" onclick="memory()"><div class="art" style="background:linear-gradient(#6a1b9a,#ce93d8)">🃏✨</div><div class="name">Memory Cards<small>⭐ 4.6 ▶ Play</small></div></button>
+<button class="card" data-cat="brain" data-name="puzzle" onclick="puzzle()"><div class="art" style="background:linear-gradient(#00695c,#80cbc4)">🧩</div><div class="name">Puzzle<small>⭐ 4.7 ▶ Play</small></div></button>
+<button class="card" data-cat="brain" data-name="math" onclick="mathGame()"><div class="art" style="background:linear-gradient(#b71c1c,#ffab91)">🔢➕</div><div class="name">Math Game<small>⭐ 4.5 ▶ Play</small></div></button>
+<button class="card" data-cat="brain" data-name="word" onclick="wordGame()"><div class="art" style="background:linear-gradient(#283593,#9fa8da)">🔤📚</div><div class="name">Word Game<small>⭐ 4.6 ▶ Play</small></div></button>
+<button class="card" data-cat="kids" data-name="colors" onclick="colorGame()"><div class="art" style="background:linear-gradient(90deg,#ef5350,#ffee58,#66bb6a,#42a5f5)">🎨🌈</div><div class="name">Colors<small>⭐ 4.8 ▶ Play</small></div></button>
+<button class="card" data-cat="brain" data-name="brain quiz" onclick="quiz()"><div class="art" style="background:linear-gradient(#37474f,#b0bec5)">🧠💡</div><div class="name">Brain Quiz<small>⭐ 4.9 ▶ Play</small></div></button>
+</div></div>
+
+<div class="page box" id="rewardsPage">
+<div style="font-size:76px">🎁</div><h2>Daily Reward</h2>
+<p>Day 1 🪙50 &nbsp; Day 2 🪙100 &nbsp; Day 3 🪙150</p>
+<button class="yellow" onclick="claim()">Claim 100 Coins</button>
+<button class="white" onclick="claim()">▶ Watch Ad, Get 50 Coins</button>
+<p id="claimMsg"></p></div>
+
+<div class="page box" id="profilePage">
+<div style="font-size:76px">👤</div><h2 id="profileName">Umair</h2><p>⭐ Level 5</p>
+<div class="stats">
+<div class="stat">🪙<br><span id="coins2">1250</span> Coins</div>
+<div class="stat">🏆<br>25 Wins</div>
+<div class="stat">🎮<br>10 Games</div>
+<div class="stat">🥇<br>8 Badges</div></div>
+<button class="yellow" onclick="showPage('admin')">📊 Admin Panel</button>
+<button class="white" onclick="location.reload()">Logout</button></div>
+
+<div class="page box" id="adminPage" style="text-align:left">
+<h2 style="text-align:center">📊 Admin Panel</h2>
+<div class="stats">
+<div class="stat">👥 Users<br>12,450</div>
+<div class="stat">🎮 Today<br>3,280</div>
+<div class="stat">💰 Earnings<br>$248.50</div>
+<div class="stat">⭐ Rating<br>4.8</div></div>
+<p>🎈 Bubble Pop</p><div class="bar" style="width:92%"></div>
+<p>🏎️ Car Racing</p><div class="bar" style="width:78%"></div>
+<p>🐍 Snake</p><div class="bar" style="width:64%"></div>
+<p>🍎 Fruit Catch</p><div class="bar" style="width:52%"></div>
+<button class="yellow" onclick="showPage('profile')">Back to Profile</button></div>
+
+<div id="playPage" style="display:none">
+<button class="back" onclick="location.reload()">◀ Back</button>
+<p id="score"></p><div id="game"></div>
+<div id="controls" style="text-align:center"></div></div>
+
+<div class="nav">
+<button id="nav-home" class="on" onclick="showPage('home')">🏠<br>Home</button>
+<button id="nav-games" onclick="showPage('games')">🎮<br>Games</button>
+<button id="nav-rewards" onclick="showPage('rewards')">🎁<br>Rewards</button>
+<button id="nav-profile" onclick="showPage('profile')">👤<br>Profile</button>
+</div></div>
+
 <script>
-let s=0,t=30,timers=[],bx=40,dir=[1,0];
+let mode='signup',s=0,t=30,timers=[],bx=40,dir=[1,0],cat='all',coins=1250,played=0;
 let g=document.getElementById('game'),c=document.getElementById('controls');
+function switchAuth(){
+mode=mode=='signup'?'signin':'signup';
+document.getElementById('authTitle').textContent=mode=='signup'?'Create Account':'Welcome Back';
+document.getElementById('authBtn').textContent=mode=='signup'?'Create Account':'Sign In';
+document.getElementById('name').style.display=mode=='signup'?'block':'none';
+document.getElementById('switchText').innerHTML=mode=='signup'?
+'Already have an account? <button class="link" onclick="switchAuth()">Sign In</button>':
+'New here? <button class="link" onclick="switchAuth()">Sign Up</button>'}
+function auth(){
+let n=document.getElementById('name').value.trim()||'Umair';
+let e=document.getElementById('email').value.trim();
+let p=document.getElementById('pass').value.trim();
+if(!e.includes('@')||p.length<4){alert('صحیح ای میل اور کم از کم 4 حرف کا پاس ورڈ لکھیں');return}
+localStorage.setItem('ghName',n);enter(n)}
+function enter(n){
+document.getElementById('authPage').style.display='none';
+document.getElementById('app').style.display='block';
+document.getElementById('userName').textContent=n;
+document.getElementById('profileName').textContent=n}
+function showPage(p){
+['home','rewards','profile','admin'].forEach(x=>{
+let el=document.getElementById(x+'Page');
+if(el)el.style.display='none'});
+document.getElementById('playPage').style.display='none';
+let page=(p=='games')?'home':p;
+document.getElementById(page+'Page').style.display='block';
+['home','games','rewards','profile'].forEach(x=>
+document.getElementById('nav-'+x).className=x==p?'on':'');
+window.scrollTo(0,0)}
+function addCoins(n){coins+=n;
+document.getElementById('coins').textContent=coins;
+document.getElementById('coins2').textContent=coins}
+function claim(){addCoins(100);
+document.getElementById('claimMsg').textContent='🎉 100 سکے مل گئے!'}
+function setCat(v,btn){cat=v;
+document.querySelectorAll('.chip').forEach(x=>x.className='chip');
+btn.className='chip on';filterGames()}
+function filterGames(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=((cat=='all'||card.dataset.cat==cat)&&
+card.dataset.name.includes(q))?'block':'none'})}
 function every(f,ms){timers.push(setInterval(f,ms))}
 function show(){document.getElementById('score').textContent='⭐ Score: '+s+' | ⏰ '+t}
 function begin(bg,useTimer=true){
-document.getElementById('home').style.display='none';
+['home','rewards','profile','admin'].forEach(x=>
+document.getElementById(x+'Page').style.display='none');
+document.getElementById('playPage').style.display='block';
 g.style.display='block';g.style.background=bg;g.innerHTML='';c.innerHTML='';
-s=0;t=30;show();
+s=0;t=30;played++;show();window.scrollTo(0,0);
 if(useTimer)every(()=>{t--;show();if(t<=0)end()},1000)}
-function end(){timers.forEach(clearInterval);
-alert('🎉 Game Over! Score: '+s);location.reload()}
+function end(){timers.forEach(clearInterval);addCoins(s);
+alert('🎉 Game Over! Score: '+s+'\n🪙 '+s+' سکے مل گئے');location.reload()}
 function bubble(){begin('linear-gradient(#29b6f6,#e1f5fe)');
 every(()=>{let b=document.createElement('button');b.className='b';
 b.textContent=['🎈','🫧','⭐','❤️'][Math.floor(Math.random()*4)];
@@ -69,34 +187,37 @@ function moveBasket(d){bx=Math.max(0,Math.min(85,bx+d));
 document.getElementById('player').style.left=bx+'%'}
 function controls(){c.innerHTML='<button class="move" onclick="moveBasket(-12)">◀</button><button class="move" onclick="moveBasket(12)">▶</button>'}
 function fruit(){begin('linear-gradient(#66bb6a,#fff9c4)');bx=40;controls();
-g.innerHTML='<div style="font-size:38px;text-align:center">🌳 🌳 🌳 🌳</div><div id="player" style="position:absolute;bottom:5px;font-size:62px;left:40%">🧺</div>';
+g.innerHTML='<div style="font-size:36px;text-align:center">🌳 🌳 🌳 🌳</div><div id="player" style="position:absolute;bottom:5px;font-size:62px;left:40%">🧺</div>';
 every(()=>{let a=document.createElement('div');a.className='b';
 a.textContent=['🍎','🍌','🍇','🍓','🍊'][Math.floor(Math.random()*5)];
 let x=Math.random()*85,y=0;a.style.left=x+'%';g.appendChild(a);
 let f=setInterval(()=>{y+=4;a.style.top=y+'%';
 if(y>82){clearInterval(f);a.remove();if(Math.abs(x-bx)<16){s++;show()}}},80);
 timers.push(f)},850)}
-function race(){begin('repeating-linear-gradient(#37474f 0 46px,#455a64 46px 92px)');bx=40;controls();
+function race(){begin('repeating-linear-gradient(#263238 0 46px,#37474f 46px 92px)');bx=40;controls();
 g.innerHTML='<div id="player" style="position:absolute;bottom:5px;font-size:62px;left:40%">🏎️</div>';
 every(()=>{let a=document.createElement('div');a.className='b';
 a.textContent=['🚗','🚙','🛻'][Math.floor(Math.random()*3)];
 let x=Math.random()*85,y=0;a.style.left=x+'%';g.appendChild(a);
 let f=setInterval(()=>{y+=5;a.style.top=y+'%';
 if(y>82){clearInterval(f);a.remove();
-if(Math.abs(x-bx)<14){alert('💥 Crash! Score: '+s);location.reload()}
+if(Math.abs(x-bx)<14){timers.forEach(clearInterval);
+alert('💥 Crash! Score: '+s);location.reload()}
 else{s++;show()}}},75);timers.push(f)},950)}
 function snake(){begin('#1b5e20',false);
-g.innerHTML='<canvas id="cv" width="300" height="300" style="background:#c8e6c9;display:block;margin:18px auto;border-radius:14px"></canvas>';
+g.innerHTML='<canvas id="cv" width="300" height="300" style="background:#c8e6c9;display:block;margin:18px auto;border-radius:14px;max-width:92%"></canvas>';
 c.innerHTML='<button class="move" onclick="dir=[0,-1]">▲</button><br><button class="move" onclick="dir=[-1,0]">◀</button><button class="move" onclick="dir=[1,0]">▶</button><br><button class="move" onclick="dir=[0,1]">▼</button>';
 let x=document.getElementById('cv').getContext('2d');
 let sn=[[7,7]],food=[10,10];dir=[1,0];
 every(()=>{let h=[sn[0][0]+dir[0],sn[0][1]+dir[1]];
-if(h[0]<0||h[1]<0||h[0]>14||h[1]>14){alert('Game Over! Score: '+s);location.reload();return}
+if(h[0]<0||h[1]<0||h[0]>14||h[1]>14){
+timers.forEach(clearInterval);alert('Game Over! Score: '+s);location.reload();return}
 sn.unshift(h);
-if(h[0]==food[0]&&h[1]==food[1]){s++;show();food=[Math.floor(Math.random()*15),Math.floor(Math.random()*15)]}
-else sn.pop();
-x.clearRect(0,0,300,300);x.font='18px serif';x.fillText('🍎',food[0]*20,food[1]*20+16);
-x.fillStyle='#2e7d32';sn.forEach(p=>{x.beginPath();x.arc(p[0]*20+10,p[1]*20+10,9,0,7);x.fill()})},240)}
+if(h[0]==food[0]&&h[1]==food[1]){s++;show();
+food=[Math.floor(Math.random()*15),Math.floor(Math.random()*15)]}else sn.pop();
+x.clearRect(0,0,300,300);x.font='18px serif';
+x.fillText('🍎',food[0]*20,food[1]*20+16);x.fillStyle='#2e7d32';
+sn.forEach(p=>{x.beginPath();x.arc(p[0]*20+10,p[1]*20+10,9,0,7);x.fill()})},240)}
 function memory(){begin('linear-gradient(#6a1b9a,#f3e5f5)',false);
 let cards=['🍎','🍌','🍇','🍓','🍎','🍌','🍇','🍓'].sort(()=>Math.random()-.5);
 let open=[],done=0;g.innerHTML='<div class="mem"></div>';let box=g.firstChild;
