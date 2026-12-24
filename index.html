@@ -1,22 +1,20 @@
 <!DOCTYPE html>
-<html lang="ur">
-<head>
+<html lang="ur"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Game Hub</title>
 <style>
 body{font-family:sans-serif;background:#141432;color:#fff;margin:0;padding:16px}
-h1{text-align:center}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+h1{text-align:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{border:0;border-radius:18px;padding:26px 8px;font-size:19px;color:#fff}
 small{display:block;margin-top:6px;font-size:13px}
-</style>
-</head>
-<body>
+#game{display:none;position:relative;height:70vh;background:#87ceeb;border-radius:18px;overflow:hidden}
+.b{position:absolute;font-size:52px;background:none;border:0}
+</style></head><body>
 <h1>🎮 Game Hub</h1>
-<p style="text-align:center">اپنی پسند کی گیم چنیں</p>
+<div id="home"><p style="text-align:center">اپنی پسند کی گیم چنیں</p>
 <div class="grid">
-<button class="card" style="background:#e91e63">🎈 غبارے<small>Bubble Pop</small></button>
+<button class="card" style="background:#e91e63" onclick="start()">🎈 غبارے<small>Bubble Pop</small></button>
 <button class="card" style="background:#ff9800">🍎 پھل پکڑو<small>Fruit Catch</small></button>
 <button class="card" style="background:#4caf50">🐍 سانپ<small>Snake</small></button>
 <button class="card" style="background:#2196f3">🏎️ ریسنگ<small>Car Racing</small></button>
@@ -26,6 +24,25 @@ small{display:block;margin-top:6px;font-size:13px}
 <button class="card" style="background:#3f51b5">🔤 لفظ ڈھونڈو<small>Word</small></button>
 <button class="card" style="background:#795548">🎨 رنگ ملاؤ<small>Colors</small></button>
 <button class="card" style="background:#607d8b">🧠 دماغی سوال<small>Brain Quiz</small></button>
-</div>
-</body>
-</html>
+</div></div>
+<p id="score" style="text-align:center;font-size:20px"></p>
+<div id="game"></div>
+<script>
+let s=0,t=30,timer,spawn;
+function start(){
+document.getElementById('home').style.display='none';
+let g=document.getElementById('game');g.style.display='block';g.innerHTML='';
+s=0;t=30;show();
+spawn=setInterval(()=>{
+let b=document.createElement('button');b.className='b';b.textContent='🎈';
+b.style.left=Math.random()*80+'%';b.style.top=Math.random()*80+'%';
+b.onclick=()=>{s++;b.remove();show()};g.appendChild(b);
+setTimeout(()=>b.remove(),1500);
+},700);
+timer=setInterval(()=>{t--;show();
+if(t<=0){clearInterval(timer);clearInterval(spawn);
+alert('کھیل ختم! آپ کے نمبر: '+s);location.reload()}
+},1000);
+}
+function show(){document.getElementById('score').textContent='نمبر: '+s+' | وقت: '+t}
+</script></body></html>
